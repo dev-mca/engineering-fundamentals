@@ -85,7 +85,7 @@ Before merging a feature, compare metrics with the main branch: coverage must no
 drop, coupling and smells must not rise, no new bugs. If they do, fix or record an
 issue and let the user decide.
 
-Maven reference configuration: `references/maven-quality-gate.md`.
+Tools and commands per language: `references/quality-gate.md`.
 
 ## Reading metrics
 

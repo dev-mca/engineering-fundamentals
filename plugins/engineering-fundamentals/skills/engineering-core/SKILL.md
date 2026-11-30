@@ -138,3 +138,7 @@ used in tests"). Never hide a failing test, a skipped step or an assumption.
 | Adding or reviewing logging | `logging` |
 | Working as an autonomous agent or designing agent workflows | `agentic-workflow` |
 | Reviewing a change or a pull request | `code-review` |
+| Input, authentication, authorisation, secrets, personal data | `security` |
+| Schemas, queries, transactions, migrations | `databases` |
+| User interfaces, accessibility, client state | `frontend` |
+| Slowness, caching, async code, threads, races, retries | `performance-and-concurrency` |

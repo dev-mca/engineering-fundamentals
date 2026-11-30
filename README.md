@@ -25,9 +25,12 @@ It is built for:
 
 ---
 
-## What changes when it's installed
+## What it asks Claude to do
 
-| Without | With Engineering Fundamentals |
+These are the behaviours the instructions aim for. They are not measured results;
+see [Testing and evals](#testing-and-evals).
+
+| Common agent habit | Instruction in this plugin |
 |---|---|
 | Writes code first, maybe tests later | Writes tests from your requirements first, shows them failing, then implements |
 | "Done!" with a red or un-run build | Not done until the full build (tests + checks) passes – and says so honestly if it can't run it |
@@ -133,6 +136,10 @@ You can also call any skill directly, e.g. `/engineering-fundamentals:code-revie
 | `logging` | log levels, messages, exceptions, audit logs, configuration |
 | `agentic-workflow` | autonomous multi-step work: branch per issue, tests visibly red first, self-correction until green, metric comparison before merge; designing agent workflows for teams |
 | `code-review` | reviewing diffs and pull requests with prioritised, actionable feedback |
+| `security` | input, authentication, authorisation, secrets, dependencies |
+| `databases` | modelling, queries, transactions, migrations |
+| `frontend` | component structure, UI states, accessibility |
+| `performance-and-concurrency` | measuring, caching, shared state, timeouts and retries |
 
 ### Subagent
 
@@ -140,16 +147,23 @@ You can also call any skill directly, e.g. `/engineering-fundamentals:code-revie
   work isn't grading itself. Ask: *"Have the code-reviewer agent review my last
   commits."*
 
-### Hooks (guardrails Claude can't skip)
+### Hooks (a safety net against accidents)
 
 - **Session start:** reminds Claude to use the skills and core rules.
 - **Git guard** (needs Python 3; silently disabled if Python is missing). Blocks:
-  - staging or committing files that look like secrets (`.env`, private keys,
-    `credentials.json`, …);
-  - force-pushing to `main`, `master`, `develop` and similar shared branches;
+  - staging or committing files that look like secrets by name (`.env`, private
+    keys, `credentials.json`, …) or contain a well-known key format (private key
+    blocks, AWS, GitHub, Stripe, Anthropic, Slack, Google);
+  - force-pushing to, deleting or mirroring over `main`, `master`, `develop`,
+    `release/*` and similar shared branches (`--force-with-lease` is allowed);
   - commit messages that don't follow Conventional Commits – **only** if your repo
     uses that convention (or is new). Repos with another established style are
     left alone.
+
+**Limits.** The guard reads the command text. Scripts, aliases, variables and
+other programs that call git can get past it, and it only knows common key
+formats. It is not a security boundary: keep `.gitignore`, a secret scanner (for
+example gitleaks or your host's push protection) and branch protection.
 
 Opt out per shell/session:
 
@@ -174,9 +188,27 @@ complicated?"), Claude loads the full skill – a compact procedure with checkli
 – and reads the detailed reference files only when needed. Hooks run as small
 scripts outside the model, so they apply even when the model forgets.
 
-The skills are **language-agnostic**; most examples are in Java (with Maven), and
-there are notes for TypeScript/JavaScript and Python where tools differ. They
-always defer to your project's existing conventions.
+The rules apply to any language. The main skills use neutral or mixed-language
+examples and there is a quality-gate table for the common ecosystems; many of the
+deeper reference files still use Java. The skills always defer to your project's
+existing conventions.
+
+Effort is meant to scale with the change: trivial edits need no skill, small fixes
+need little more than a test.
+
+---
+
+## Testing and evals
+
+The git guard has black-box tests against real temporary repositories, run in CI:
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+`plugins/engineering-fundamentals/evals/` holds cases that compare Claude with and
+without the plugin (`claude plugin eval plugins/engineering-fundamentals`; this
+uses your own account and costs money). No results are claimed yet.
 
 ---
 
