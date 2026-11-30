@@ -63,25 +63,27 @@ explanation and examples: `references/solid.md`.
 Last resort for legacy code: extract the untestable call into a protected method
 and override it in a test subclass.
 
-```java
+```typescript
 // Before: hard-wired, untestable
 class OrderService {
-    private final EmailNotification email = new EmailNotification();
-    void placeOrder(Order o) { /* ... */ email.notify("Order confirmed: " + o.id()); }
+  private email = new EmailNotification();
+  placeOrder(order: Order) { /* ... */ this.email.notify(`Order confirmed: ${order.id}`); }
 }
 
 // After: depends on an abstraction, wired once at the composition root
-interface NotificationService { void notify(String message); }
+interface Notifier { notify(message: string): void; }
 
 class OrderService {
-    private final NotificationService notifier;
-    OrderService(NotificationService notifier) { this.notifier = notifier; }
-    void placeOrder(Order o) { /* ... */ notifier.notify("Order confirmed: " + o.id()); }
+  constructor(private notifier: Notifier) {}
+  placeOrder(order: Order) { /* ... */ this.notifier.notify(`Order confirmed: ${order.id}`); }
 }
 
 // main / composition root
-var service = new OrderService(new EmailNotification());
+const service = new OrderService(new EmailNotification());
 ```
+
+Without classes the idea is the same: pass the dependency in as a function
+parameter instead of importing and calling it inside the logic.
 
 ## Design by contract
 

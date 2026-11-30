@@ -85,7 +85,7 @@ Before merging a feature, compare metrics with the main branch: coverage must no
 drop, coupling and smells must not rise, no new bugs. If they do, fix or record an
 issue and let the user decide.
 
-Maven reference configuration: `references/maven-quality-gate.md`.
+Tools and commands per language: `references/quality-gate.md`.
 
 ## Reading metrics
 
@@ -94,7 +94,7 @@ is a question ("look here"), not a verdict.
 
 | Metric | Measures | Guideline | Typical action |
 |---|---|---|---|
-| Cyclomatic complexity (CC) | Independent paths in a method (decisions + 1) | 1–10 fine, 11–20 consider refactoring, > 20 refactor | Extract method, guard clauses, polymorphism; CC = minimum tests for full branch coverage |
+| Cyclomatic complexity (CC) | Independent paths in a method (decisions + 1) | 1–10 fine, 11–20 consider refactoring, > 20 refactor | Extract method, guard clauses, polymorphism; CC is an upper bound on the tests needed for full branch coverage |
 | LCOM (e.g. LCOM-HS 0..1) | Lack of cohesion: do methods share fields? | < 0.3 good, > 0.7 poor (DTOs are high by design) | Extract class |
 | Fan-in / fan-out; Ca / Ce | Incoming / outgoing dependencies (class / package) | High fan-out = fragile; high fan-in = must be stable | Split responsibilities, introduce interfaces |
 | Instability I = Ce / (Ca + Ce) | 0 stable … 1 unstable | Depend in the direction of stability; no cycles | Invert dependencies |

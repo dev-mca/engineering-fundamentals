@@ -1,7 +1,7 @@
 {
   "name": "engineering-fundamentals",
   "displayName": "Engineering Fundamentals",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Makes Claude Code work like a disciplined software engineer: clean code, refactoring, SOLID and design by contract, test-driven development, systematic test data, Git and commit conventions, CI quality gates, architecture docs, logging, and a verifiable agentic workflow.",
   "author": {
     "name": "Melih Can",

@@ -5,6 +5,10 @@ description: Review code changes, diffs, branches or pull/merge requests for cor
 
 # Code Review
 
+If a built-in `/code-review` command is available, it is good at hunting bugs; don't
+run the same search twice. This skill adds what to judge beyond that: intent, tests,
+design, maintainability and history.
+
 Review is a collaborative activity, not an exam. The goal: no code reaches the
 main line without being understood by someone other than its author, and both
 sides learn.
