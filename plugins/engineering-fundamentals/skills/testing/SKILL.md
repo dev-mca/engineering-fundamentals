@@ -143,7 +143,8 @@ it. Use it to find gaps, never as proof of quality or as a personal target.
 
 - Prefer **branch** coverage over line coverage – 100% lines can hide a never-taken
   `else` (and its `NullPointerException`).
-- Cyclomatic complexity = minimum number of tests for full branch coverage.
+- Cyclomatic complexity is an upper bound on the tests needed for full branch
+  coverage, not the minimum. Coverage alone does not test every combination.
 - Watch trends and "coverage must not decrease" rules rather than absolute
   numbers; exclude generated code.
 - Boundary tests often add no coverage but catch the off-by-one bugs.

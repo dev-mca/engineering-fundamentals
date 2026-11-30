@@ -32,7 +32,11 @@ Checkstyle): `if`, `while`, `do`, `for`, `case`, `catch`, `?:`, `&&`, `||`.
 | 21–50 | high; hard to test thoroughly |
 | > 50 | very high risk |
 
-CC is the **lower bound of tests needed for full branch coverage**. Remedy:
+CC is an **upper bound on the minimum number of tests for full branch
+coverage**: CC well-chosen tests are always enough, and often fewer suffice. Two
+consecutive `if` statements have CC 3, yet two tests (both true, both false) take
+every branch. CC is also the size of a *basis path* test set, and it can be far
+smaller than the number of all paths. Remedy:
 extract methods, guard clauses, replace conditionals with polymorphism or lookup
 tables. Exception: a flat 20-case `switch` dispatch can be perfectly readable.
 
@@ -54,7 +58,7 @@ public static int distributePatients(Hospital[] hospitals, int patients) {
     }
     return patients;
 }
-// CC = 7 + 1 = 8 → at least 8 tests for full branch coverage
+// CC = 7 + 1 = 8 → 8 tests are enough for full branch coverage; fewer may do
 ```
 
 ## Cohesion: LCOM-HS (Henderson-Sellers)

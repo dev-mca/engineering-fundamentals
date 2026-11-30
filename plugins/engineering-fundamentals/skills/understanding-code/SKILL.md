@@ -89,7 +89,8 @@ diagram: start → statements in sequence → a decision diamond per branch, one
 per outcome → loops back → stop. **Write boxes in plain language, not code**
 ("apply long-rental discount", not `if (d > 7) f *= 0.9`). A non-programmer can
 then check it, and it survives implementation changes. The number of independent
-paths = cyclomatic complexity = minimum number of tests for branch coverage.
+paths is the cyclomatic complexity: at most that many tests are needed for full
+branch coverage, often fewer.
 
 PlantUML activity syntax: `architecture-and-docs/references/uml-plantuml.md`.
 
