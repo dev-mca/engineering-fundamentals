@@ -27,8 +27,10 @@ code easily; the person committing it is still responsible for it.
 - Long scope → longer, more descriptive name; tiny scope → short name is fine.
 
 ### Functions / methods
-- Do one thing, at one level of abstraction. A useful test: if you can extract a
-  meaningful sub-function, the method did more than one thing.
+- Do one thing, at one level of abstraction. Extract a sub-function when its name
+  tells the reader something the code does not, when it is reused, or when it mixes
+  levels of abstraction. Don't split into one-line pass-throughs that force the
+  reader to jump around to follow one idea.
 - Prefer separating **integration** methods (only call other methods, read like a
   recipe) from **operation** methods (contain the logic).
 - Order methods top-down (step-down rule): caller above callees.

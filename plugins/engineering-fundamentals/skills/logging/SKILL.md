@@ -30,8 +30,12 @@ Concepts: **level** (statement severity and logger threshold), **logger** (named
 hierarchical – name it after the class), **appender** (destination: console, file,
 rolling file, syslog…), **layout** (format).
 
-```java
-private static final Logger logger = LogManager.getLogger(RentalService.class);
+```
+Java        private static final Logger log = LoggerFactory.getLogger(RentalService.class);
+Python      log = logging.getLogger(__name__)
+JS/TS       const log = logger.child({ module: "rental" });          // pino, winston
+Go          log := slog.With("component", "rental")
+C# (.NET)   inject ILogger<RentalService>
 ```
 
 ## Levels

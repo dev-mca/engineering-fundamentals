@@ -64,25 +64,26 @@ quality. Details and test smells: `references/test-quality.md`.
 
 ## Structure and naming
 
-```java
-@Test
-void rentalOfEightDaysGetsTenPercentDiscount() {
-    // Given
-    Rental rental = new Rental(car, days(8));
-    // When
-    Money fee = rental.fee();
-    // Then
-    assertEquals(Money.chf("252.00"), fee);
-}
+```python
+def test_rental_of_eight_days_gets_ten_percent_discount():
+    # Given
+    rental = Rental(daily_rate=Decimal("35.00"), days=8)
+    # When
+    fee = rental.fee()
+    # Then
+    assert fee == Decimal("252.00")
 ```
+
+The shape is the same in every framework (JUnit, Jest/Vitest, pytest, `go test`,
+xUnit, `cargo test`); use the project's one.
 
 - Name states the claim: behaviour + condition + expected outcome. Pick one naming
   convention per project and keep it.
 - One behaviour per test; multiple asserts are fine if they verify the same
-  behaviour (use `assertAll` to report all failures).
+  behaviour (use soft or grouped assertions to report all failures).
 - Compare floating point with a tolerance; better, use decimal types for money.
-- Expected exceptions with `assertThrows` (never a `try/catch` that can pass
-  silently).
+- Expected errors with the framework's assertion (`assertThrows`, `pytest.raises`,
+  `expect(...).toThrow`), never a `try/catch` that can pass silently.
 - Name the cases that carry meaning; parameterise the rest.
 
 ## Choosing test data

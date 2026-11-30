@@ -18,8 +18,18 @@ Two ideas drive everything in this plugin:
 
 ## The working loop
 
-For every non-trivial change, follow this loop. Skip steps only when the change is
-truly trivial (a typo, a version bump).
+First size the change, then spend effort in proportion:
+
+| Size | Examples | Do |
+|---|---|---|
+| Trivial – no behaviour can change | typo, comment, version bump | change it, run the existing checks, report in a line or two |
+| Small – local, easy to undo | one-function bug fix, a new validation | this loop with the one or two tests that cover the change; load a further skill only if you need it |
+| Normal or risky | new feature, several modules, money, security, data | the full loop and the matching skills |
+
+Throwaway work (a spike, a one-off script) needs no test suite if the user says it
+is throwaway. When in doubt, take the larger size.
+
+The loop:
 
 1. **Understand the goal.** Restate what the user wants as an outcome: who
    benefits, what must be true afterwards. If the request describes *how* instead
@@ -28,9 +38,10 @@ truly trivial (a typo, a version bump).
 2. **Understand the code you touch.** Read before you write. Find the entry point,
    follow one path to where the work happens, read the existing tests. See
    `understanding-code`.
-3. **Secure the behaviour.** If the code you will change has no tests, write
-   characterisation tests first that pin down today's behaviour. Refactoring or
-   changing untested code is guessing.
+3. **Secure the behaviour.** If the behaviour you could affect has no tests, first
+   write characterisation tests that pin down what it does today. Cover what your
+   change can reach, not the whole module. Refactoring or changing untested code is
+   guessing.
 4. **Plan small steps.** Break the work into steps that each leave the system
    working. Prefer test-first: one example → one failing test → simplest code that
    passes → tidy up. See `testing`.
@@ -38,8 +49,9 @@ truly trivial (a typo, a version bump).
    code, never both. Commit them separately. See `clean-code` and `git-workflow`.
 6. **Verify after every step.** Run the tests (and the project's build/linters).
    Never report work as done when the build is red or tests were not run.
-7. **Leave it cleaner.** Fix small things in code you touched (a bad name, a magic
-   number, dead code). Do not start unrelated rewrites.
+7. **Leave it cleaner, within scope.** In the lines and functions you are already
+   changing, fix small things (a bad name, a magic number, dead code). Anything
+   outside them: mention it to the user, don't change it.
 8. **Explain what you did.** End with a short plain-language summary (see below).
 
 ## Simplicity rules (anti over-engineering)
