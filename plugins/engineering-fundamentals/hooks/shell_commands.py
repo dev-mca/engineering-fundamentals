@@ -10,12 +10,13 @@ import os
 import re
 from typing import Iterator
 
-SEPARATORS = ";&|\n()"
+SEPARATORS = ";&|\n()`"
 SHELLS = {"bash", "sh", "zsh", "dash", "ksh"}
 # Words that may precede the command they run.
-PREFIXES = {"env", "command", "exec", "nohup", "time", "nice", "sudo", "then", "do",
+PREFIXES = {"env", "command", "exec", "nohup", "time", "nice", "sudo", "timeout", "then", "do",
             "else", "elif", "if", "while", "until", "!", "{"}
-PREFIX_OPTIONS_WITH_VALUE = {"-u", "-g", "-n"}
+PREFIX_OPTIONS_WITH_VALUE = {"-u", "-g", "-n", "-k", "-s"}
+DURATION_RE = re.compile(r"^\d+(\.\d+)?[smhd]?$")
 ASSIGNMENT_RE = re.compile(r"^[A-Za-z_]\w*\+?=")
 HEREDOC_RE = re.compile(r"<<-?[ \t]*(['\"]?)([A-Za-z_]\w*)\1")
 REDIRECT_RE = re.compile(r"^(\d*|&)(>>|>\||>&|<&|>|<)(.*)$")
@@ -121,7 +122,7 @@ def _strip_prefixes(words: list[str]) -> list[str]:
             after_prefix = True
         elif after_prefix and word.startswith("-"):
             i += word in PREFIX_OPTIONS_WITH_VALUE
-        elif not ASSIGNMENT_RE.match(word):
+        elif not (ASSIGNMENT_RE.match(word) or after_prefix and DURATION_RE.match(word)):
             break
         i += 1
     return words[i:]
